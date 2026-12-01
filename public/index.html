@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -193,7 +193,7 @@
         <div class="hi-score">HI <span id="hi-score">00000</span></div>
         <div id="score" class="curr-score">00000</div>
       </div>
-      <button id="mute-btn" class="icon-btn" aria-label="Toggle Sound">🔊</button>
+      <button id="mute-btn" class="icon-btn" aria-label="Toggle Sound">ðŸ”Š</button>
       <button id="pause-btn" class="icon-btn" aria-label="Pause">II</button>
     </div>
   </div>
@@ -201,7 +201,7 @@
   <div id="menu-screen" class="overlay">
     <div class="panel">
       <h1 id="menu-title">3D APEX DINO</h1>
-      <p id="menu-subtitle">Hardcore 3D Runner • Distance Speed Scaling • Realistic Dunes</p>
+      <p id="menu-subtitle">Hardcore 3D Runner â€¢ Distance Speed Scaling â€¢ Realistic Dunes</p>
       <div id="final-stats" class="final-stats hidden">
         <div><span>DISTANCE</span><strong id="final-dist">0 m</strong></div>
         <div><span>PEAK VEL</span><strong id="final-vel">0 m/s</strong></div>
@@ -209,8 +209,8 @@
       </div>
       <button id="start-btn" class="primary-btn">PLAY</button>
       <div class="controls-guide">
-        <span><b>PC:</b> Space / W / ↑ Jump • S / ↓ Duck & Air-Slam • P Pause • R Restart</span>
-        <span><b>MOBILE:</b> Tap / Swipe Up Jump • Hold / Swipe Down Duck & Slam</span>
+        <span><b>PC:</b> Space / W / â†‘ Jump â€¢ S / â†“ Duck & Air-Slam â€¢ P Pause â€¢ R Restart</span>
+        <span><b>MOBILE:</b> Tap / Swipe Up Jump â€¢ Hold / Swipe Down Duck & Slam</span>
       </div>
     </div>
   </div>
@@ -308,7 +308,7 @@
     };
     muteBtn.addEventListener('click', () => {
       SFX.muted = !SFX.muted;
-      muteBtn.textContent = SFX.muted ? '🔇' : '🔊';
+      muteBtn.textContent = SFX.muted ? 'ðŸ”‡' : 'ðŸ”Š';
     });
 
     // Renderer, Scene & Camera
@@ -333,9 +333,20 @@
       const aspect = window.innerWidth / window.innerHeight;
       camera.aspect = aspect;
       if (aspect < 0.85) {
-        baseFov = 65; camBasePos.set(9.2, 4.5, 10.2); camLookAt.set(0, 1.5, -15);
+        // Mobile Portrait: pull behind Dino so full body is framed cleanly
+        const narrowFactor = THREE.MathUtils.clamp((0.85 - aspect) / 0.4, 0, 1);
+        baseFov = 70 + narrowFactor * 6;
+        camBasePos.set(
+          THREE.MathUtils.lerp(6.0, 3.8, narrowFactor),
+          4.2 + narrowFactor * 0.5,
+          9.8 + narrowFactor * 1.4
+        );
+        camLookAt.set(0, 1.4, -7.5);
       } else {
-        baseFov = 53; camBasePos.set(7.8, 3.6, 8.2); camLookAt.set(0, 1.4, -14);
+        // PC / Landscape (unchanged)
+        baseFov = 53;
+        camBasePos.set(7.8, 3.6, 8.2);
+        camLookAt.set(0, 1.4, -14);
       }
       camera.fov = baseFov;
       camera.position.copy(camBasePos);
@@ -1001,7 +1012,7 @@
     function togglePause() {
       if (!STATE.running || STATE.gameOver) return;
       STATE.paused = !STATE.paused;
-      pauseBtn.textContent = STATE.paused ? '▶' : 'II';
+      pauseBtn.textContent = STATE.paused ? 'â–¶' : 'II';
     }
 
     function endGame() {
